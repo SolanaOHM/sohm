@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sOHM Docs · the (3,3) reserve of Solana</title>
+<meta name="description" content="How sOHM staking works: wallet-held stakes, 8-hour rebases, the rewards wallet, claims and limits.">
+<link rel="canonical" href="__SITE__/docs"><meta property="og:url" content="__SITE__/docs"><meta property="og:image" content="__SITE__/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="__SITE__/og.png">
+<link rel="icon" href="/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/docs.css">
+</head>
+<body>
+<header class="top"><div class="wrap hrow">
+  <a class="logo" href="/"><img src="/mark.svg" alt="" width="26" height="26">sOHM</a>
+  <nav class="tabs"><a class="tab" href="/">Home</a><a class="tab" href="/app">App</a><a class="tab on" href="/docs">Docs</a></nav>
+  <div class="wbox"><span class="net"><i></i>Solana</span><a class="icb" data-x hidden href="#" target="_blank" rel="noopener" aria-label="sOHM on X">𝕏</a><a class="icb" data-gh hidden href="#" target="_blank" rel="noopener" aria-label="sOHM on GitHub">&lt;/&gt;</a><a class="btn primary" href="/app">Launch app</a></div>
+</div></header>
+<div class="wrap lay">
+<nav class="toc"><span class="t">Docs</span><a href="#overview">Overview</a><a href="#staking">Staking</a><a href="#rebase">Rebase</a><a href="#rewards">Rewards wallet</a><a href="#claims">Claims</a><a href="#trust">Who controls what</a><a href="#network">Network</a></nav>
+<main class="doc">
+<h1>sOHM, <em>explained.</em></h1>
+<p class="lead">An OHM fork on Solana where the stake is the balance in your own wallet.</p>
+<h2 id="overview">Overview</h2>
+<p>Most OHM forks ask you to deposit. sOHM asks you to sign a message. After that, the protocol reads your balance from Solana and credits a rebase every 8 hours for as long as you keep holding.</p>
+<h2 id="staking">Staking</h2>
+<p>To stake, a wallet needs at least <b id="dMin">10,000</b> sOHM and one signed message. The message is plain text: it can't move funds or approve spending. You can sell, move or stop at any time.</p>
+<p>The balance read is the wallet's standard (associated) sOHM token account, which is the one Phantom uses.</p>
+<h2 id="rebase">Rebase</h2>
+<p>Epochs are 8 hours. Balances are read at irregular moments during the epoch and again at the end. Each staker is paid on the <b>lowest</b> balance seen, plus unclaimed rewards:</p>
+<pre>reward = (lowest balance + unclaimed) × 1%
+first epoch = reward × share of the epoch you were staked
+if all rewards &gt; pool, every reward is scaled down equally</pre>
+<p>So sOHM you sell stops counting at once, sOHM you buy counts from the next epoch, and unclaimed rewards compound. There are 1,095 epochs a year, so 1% per epoch is (1.01)<sup>1095</sup> − 1 = 5,393,817% APY.</p>
+<h2 id="rewards">Rewards wallet</h2>
+<p>The supply is fixed and rebases do not mint. Every reward comes from one public wallet: <code id="dPool">set at launch</code></p>
+<p>The ledger never credits more than that wallet holds. Runway at a constant stake is <code>ln(1 + free ÷ staked) ÷ ln(1.01) ÷ 3</code> days. When the pool is fully allocated, rebases stop and the APY shows 0% until it is topped up.</p>
+<h2 id="claims">Claims</h2>
+<p>A claim joins a queue and is sent from the rewards wallet to the wallet that earned it. It is marked paid only after the tokens are seen arriving on Solana, with a link to the transaction. The operator sends payouts in batches, so allow some time.</p>
+<h2 id="trust">Who controls what</h2>
+<table>
+<tr><th>Item</th><th>Controlled by</th></tr>
+<tr><td>Your staked sOHM</td><td>You. It never leaves your wallet.</td></tr>
+<tr><td>Rewards wallet</td><td>The operator. Its balance is public and shown next to what it owes.</td></tr>
+<tr><td>Staking ledger</td><td>This site's server. It records who is staking and what they have earned.</td></tr>
+<tr><td>Unclaimed rewards</td><td>A promise from the ledger until they are paid. Claim often if you prefer them in your wallet.</td></tr>
+</table>
+<h2 id="network">Network</h2>
+<table>
+<tr><td>Chain</td><td>Solana mainnet</td></tr>
+<tr><td>Token</td><td><code id="dMint">set at launch</code></td></tr>
+<tr><td>Wallet</td><td>Phantom</td></tr>
+<tr><td>Explorer</td><td><code>https://solscan.io</code></td></tr>
+</table>
+</main></div>
+<footer class="foot"><div class="wrap"><div class="logo"><img src="/mark.svg" alt="" width="22" height="22">sOHM</div><p>The (3,3) reserve of Solana. <a href="/">Home</a> · <a href="/app">App</a> <a data-x hidden href="#" target="_blank" rel="noopener">· X</a> <a data-gh hidden href="#" target="_blank" rel="noopener">· GitHub</a></p></div></footer>
+<script>fetch('/api/config').then((r)=>r.json()).then((c)=>{const $=(i)=>document.getElementById(i);if(c.mint)$('dMint').textContent=c.mint;if(c.rewardsWallet)$('dPool').textContent=c.rewardsWallet;$('dMin').textContent=c.minStake.toLocaleString('en-US');for(const [k,v] of [['x',c.x],['gh',c.github]])document.querySelectorAll('[data-'+k+']').forEach((a)=>{if(v){a.href=v;a.hidden=false;}});}).catch(()=>{});</script>
+</body>
+</html>

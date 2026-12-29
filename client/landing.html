@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sOHM · the (3,3) reserve of Solana</title>
+<meta name="description" content="sOHM is an OHM fork on Solana. Stake with one free signature, compound every 8 hours, and keep your tokens in your own wallet the whole time.">
+<meta property="og:title" content="sOHM · the (3,3) reserve of Solana"><meta property="og:description" content="Stake. Hold. Compound. The OHM fork on Solana where your stake never leaves your wallet."><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="__SITE__/og.png"><meta name="twitter:image" content="__SITE__/og.png"><link rel="canonical" href="__SITE__/"><meta property="og:url" content="__SITE__/">
+<link rel="icon" href="/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/landing.css">
+</head>
+<body>
+<header class="top"><div class="wrap hrow">
+  <a class="logo" href="/"><img src="/mark.svg" alt="" width="26" height="26">sOHM</a>
+  <nav class="nav2"><a href="#how">How it works</a><a href="#rewards">Rewards</a><a href="#compare">Compare</a><a href="#faq">FAQ</a><a href="/docs">Docs</a></nav>
+  <div class="wbox"><span class="net"><i></i>Solana</span><a class="icb" data-x hidden href="#" target="_blank" rel="noopener" aria-label="sOHM on X">𝕏</a><a class="icb" data-gh hidden href="#" target="_blank" rel="noopener" aria-label="sOHM on GitHub">&lt;/&gt;</a><a class="btn primary" href="/app">Launch app</a></div>
+</div></header>
+
+<section class="hero"><canvas id="curve"></canvas><div class="wrap">
+  <div><span class="eyebrow"><i></i>OHM fork · built on Solana</span>
+    <h1>The reserve currency<br>of <em>Solana.</em></h1>
+    <p class="lede">sOHM is an OHM-style <b>(3,3)</b> protocol on Solana. <b>Stake</b> with one free signature and earn a rebase every 8 hours. <b>Your sOHM never leaves your wallet</b>: no deposit, no approval, no lock.</p>
+    <div class="cta"><a class="btn primary" href="/app#stake">Stake sOHM →</a><a class="btn ghost" href="#how">How it works</a></div></div>
+  <div class="term"><div class="th"><span>sOHM · staking</span><span id="tEpoch">epoch —</span></div>
+    <div class="big" id="tApy">—</div><div class="th" style="text-transform:none;letter-spacing:0;font-size:12.5px"><span id="tNote">APY · compounding every 8 hours, while rewards last</span></div>
+    <div style="margin-top:16px"><div class="kv"><span>Next rebase</span><b id="tNext">—</b></div><div class="kv"><span>Index</span><b id="tIdx">—</b></div><div class="kv"><span>Staked, in holders' wallets</span><b id="tStk">—</b></div><div class="kv"><span>Rewards left to pay</span><b class="up" id="tFree">—</b></div></div></div>
+</div></section>
+
+<div class="strip"><div class="wrap">
+  <div class="c"><div class="l">sOHM price</div><div class="v" id="sP">—</div></div><div class="c"><div class="l">Total staked</div><div class="v" id="sS">—</div></div><div class="c"><div class="l">Stakers</div><div class="v" id="sN">—</div></div><div class="c"><div class="l">Rewards runway</div><div class="v" id="sR">—</div></div><div class="c"><div class="l">Solana slot</div><div class="v" id="sB">—</div></div>
+</div></div>
+
+<section class="s" id="how"><div class="wrap">
+  <div class="kicker reveal">How it works</div><h2 class="reveal">Three moves. <em>Nothing to deposit.</em></h2><p class="sub reveal">OHM paid the people who stayed. sOHM does the same on Solana, and reads your wallet balance instead of taking your tokens.</p>
+  <div class="three">
+    <div class="step reveal"><div class="ic">01</div><div class="n">STAKE</div><h3>Sign once</h3><p>Connect Phantom and sign a free message. It moves no funds and approves no spending. From then on, the sOHM in your wallet counts as staked.</p></div>
+    <div class="step reveal"><div class="ic">02</div><div class="n">REBASE</div><h3>Earn every 8 hours</h3><p>Each epoch pays 1% on the lowest balance you held during it, plus the rewards you haven't claimed. Unclaimed rewards compound by themselves.</p></div>
+    <div class="step reveal"><div class="ic">03</div><div class="n">CLAIM</div><h3>Paid in sOHM</h3><p>Claim when you like. Payouts are sent from one public rewards wallet and each one links to its Solana transaction.</p></div>
+  </div>
+</div></section>
+
+<section class="s" style="padding-top:20px"><div class="wrap loop">
+  <div><div class="kicker reveal">The (3,3) loop</div><h2 class="reveal">Holding is <em>the stake.</em></h2><p class="sub reveal">If everyone stays, everyone compounds. Selling is always open to you. It just lowers the balance your next rebase is counted on.</p></div>
+  <div class="flow">
+    <div class="fl reveal"><span class="a">HOLD</span><span class="b">sOHM stays in your own wallet</span><span class="c">no lock</span></div>
+    <div class="fl reveal"><span class="a">COUNT</span><span class="b">balances are read from Solana all epoch</span><span class="c">lowest wins</span></div>
+    <div class="fl reveal"><span class="a">REBASE</span><span class="b">rewards are credited to every staker</span><span class="c" id="lRate">+1% / epoch</span></div>
+    <div class="fl reveal"><span class="a">STACK</span><span class="b">unclaimed rewards earn the next rebase</span><span class="c">compounding</span></div>
+    <div class="fl reveal"><span class="a">CAP</span><span class="b">rebases stop when the pool is fully allocated</span><span class="c">no promises past it</span></div>
+  </div>
+</div></section>
+
+<section class="s" id="rewards"><div class="wrap loop">
+  <div><div class="kicker reveal">Rewards wallet · live</div><h2 class="reveal">See what's left. <em>To the token.</em></h2><p class="sub reveal">The supply is fixed, so rebases are paid from a funded pool. This is that pool, read from Solana, next to everything it already owes.</p>
+    <div class="cta reveal"><a class="btn ghost" id="vLink" href="/docs#rewards">How rewards are paid</a></div></div>
+  <div class="term reveal"><div class="th"><span>Rewards · balance sheet</span><span id="vBlk">slot —</span></div>
+    <div style="margin-top:10px"><div class="kv"><span>Wallet holds</span><b id="vHeld">—</b></div><div class="kv"><span>Owed to stakers</span><b id="vOwed">—</b></div><div class="kv"><span>Left for new rebases</span><b class="up" id="vFree">—</b></div><div class="kv"><span>Owed rewards covered</span><b class="up" id="vCov">—</b></div><div class="kv"><span>Paid out so far</span><b id="vPaid">—</b></div></div></div>
+</div></section>
+
+<section class="s" id="compare"><div class="wrap">
+  <div class="kicker reveal">Compare</div><h2 class="reveal">Same game. <em>Your wallet.</em></h2>
+  <div class="cmp reveal">
+    <div class="h k"></div><div class="h me">sOHM</div><div class="h">OHM</div><div class="h">Wallet forks</div>
+    <div class="k">Chain</div><div class="me">Solana</div><div>Ethereum</div><div>anywhere</div>
+    <div class="k">Where stakes sit</div><div class="me">your own wallet</div><div>contract</div><div>team wallet</div>
+    <div class="k">Can the team move your stake</div><div class="me">no, it never has it</div><div>no</div><div>yes</div>
+    <div class="k">Cost to stake</div><div class="me">free signature</div><div>ETH gas</div><div>varies</div>
+    <div class="k">Rebase</div><div class="me">every 8 h</div><div>every 8 h</div><div>varies</div>
+    <div class="k">To exit</div><div class="me">just sell or stop</div><div>unstake first</div><div>wait for a payout</div>
+  </div>
+</div></section>
+
+<section class="s" id="faq" style="padding-top:40px"><div class="wrap">
+  <div class="kicker reveal">FAQ</div><h2 class="reveal">Questions, <em>answered.</em></h2>
+  <div class="faq reveal">
+    <details open><summary>What is (3,3)?</summary><p>The game-theory shorthand from OlympusDAO. If two players both stake, both earn (+3, +3). If one sells, the outcome is worse for both. The protocol pays the people who stay.</p></details>
+    <details><summary>Does staking give you access to my tokens?</summary><p>No. You sign a text message, not a transaction. It proves the wallet is yours and nothing more. The site never asks you to approve, transfer or delegate sOHM.</p></details>
+    <details><summary>Where does the APY come from?</summary><p>From the rewards wallet. At 1% every 8 hours, a year of compounding would be 5,393,817%. Supply is fixed, so that rate runs only while the pool lasts. The app shows the days left at today's stake, and the APY reads 0% if the pool is empty.</p></details>
+    <details><summary>What happens if I sell some?</summary><p>That epoch pays on the lowest balance you held during it. Rewards you already earned are kept.</p></details>
+    <details><summary>What happens if I buy more?</summary><p>The extra sOHM counts from the next epoch. The first epoch after you stake is paid in proportion to the time you were in it.</p></details>
+    <details><summary>Who runs it?</summary><p>The staking ledger runs on this site's server and the operator controls the rewards wallet. Your own sOHM is never part of that, but unclaimed rewards depend on the operator paying them, so claim as often as you like.</p></details>
+    <details><summary>What are the risks?</summary><p>The sOHM price can fall. Rewards are paid in sOHM while the pool lasts, not in dollars, and rebases stop when it runs out.</p></details>
+  </div>
+</div></section>
+
+<section class="final"><div class="glow"></div><div class="wrap" style="position:relative">
+  <div class="kicker">Solana · (3,3)</div><h2>Stake. Hold. <em>Compound.</em></h2><p class="sub">The OHM fork where your stake stays yours.</p>
+  <div class="cta"><a class="btn primary" href="/app">Open the app →</a><a class="btn ghost" href="/docs">Read the docs</a></div>
+</div></section>
+
+<footer class="foot"><div class="wrap"><div class="logo"><img src="/mark.svg" alt="" width="22" height="22">sOHM</div><p>The (3,3) reserve of Solana. Stakes stay in holders' wallets; rewards are paid from one public wallet. <a href="/app">App</a> · <a href="/docs">Docs</a> <a data-x hidden href="#" target="_blank" rel="noopener">· X</a> <a data-gh hidden href="#" target="_blank" rel="noopener">· GitHub</a></p></div></footer>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const px = (n) => !(n > 0) ? '—' : '$' + (n >= 1 ? n.toFixed(2) : n >= 0.01 ? n.toFixed(4) : n.toFixed(Math.min(12, 2 - Math.floor(Math.log10(n)))));
+  const tok = (n) => n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? Math.round(n).toLocaleString('en-US') : n.toFixed(2);
+  const hms = (s) => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 3600) + 'h ' + String(Math.floor((s % 3600) / 60)).padStart(2, '0') + 'm ' + String(s % 60).padStart(2, '0') + 's'; };
+  let M = null, C = null, t0 = 0;
+  async function load() {
+    try { M = await (await fetch('/api/metrics')).json(); t0 = Date.now(); } catch (e) { return; }
+    $('sB').textContent = M.slot ? M.slot.toLocaleString('en-US') : '—';
+    $('tApy').textContent = Math.round(M.apy).toLocaleString('en-US') + '%';
+    if (!M.live) { $('tEpoch').textContent = 'at launch'; $('tNext').textContent = 'opens at launch'; return; }
+    $('tNote').textContent = M.funded ? 'APY · compounding every 8 hours, while rewards last' : 'rebases start when the rewards wallet is funded';
+    $('tEpoch').textContent = 'epoch ' + M.epoch; $('tStk').textContent = tok(M.totalStaked) + ' sOHM'; $('tFree').textContent = tok(M.pool.free) + ' sOHM';
+    $('sP').textContent = px(M.price); $('sS').textContent = tok(M.totalStaked); $('sN').textContent = M.stakers; $('sR').textContent = M.runwayDays == null ? '—' : M.runwayDays > 999 ? '999+ days' : M.runwayDays.toFixed(1) + ' days';
+    $('lRate').textContent = '+' + +(M.targetRate * 100).toFixed(2) + '% / epoch';
+    $('vBlk').textContent = 'slot ' + M.slot.toLocaleString('en-US'); $('vHeld').textContent = tok(M.pool.held) + ' sOHM'; $('vOwed').textContent = tok(M.pool.owed) + ' sOHM'; $('vFree').textContent = tok(M.pool.free) + ' sOHM'; $('vCov').textContent = M.pool.owed ? (M.pool.covered >= 1 ? 'fully' : (M.pool.covered * 100).toFixed(1) + '%') : 'nothing owed'; $('vPaid').textContent = tok(M.pool.paidOut) + ' sOHM';
+    if (M.rewardsWallet) { const a = $('vLink'); a.href = 'https://solscan.io/account/' + M.rewardsWallet; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'View the rewards wallet ↗'; }
+  }
+  fetch('/api/config').then((r) => r.json()).then((c) => { C = c; for (const [k, v] of [['x', c.x], ['gh', c.github]]) document.querySelectorAll('[data-' + k + ']').forEach((a) => { if (v) { a.href = v; a.hidden = false; } }); }).catch(() => {});
+  load(); setInterval(load, 8000);
+  setInterval(() => { if (!M || !M.live) return; const n = M.nextRebaseIn - (Date.now() - t0) / 1000; $('tNext').textContent = n > 0 ? hms(n) : 'rebasing now'; $('tIdx').textContent = M.index.toFixed(6); }, 250);
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.12 }); document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  // hero: a compounding curve running from Solana purple to green
+  const cv = $('curve'), g = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches; let W, H; const dpr = Math.min(2, devicePixelRatio || 1);
+  const fit = () => { W = cv.offsetWidth; H = cv.offsetHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }; fit(); addEventListener('resize', () => { fit(); if (still) draw(0); });
+  function draw(now) { const t = now / 1000; g.clearRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(153,69,255,.08)'; g.lineWidth = 1; for (let x = 0; x < W; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); } for (let y = 0; y < H; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+    const N = 160, pts = []; for (let i = 0; i <= N; i++) { const u = i / N, wob = Math.sin(u * 22 + t * 1.4) * 4 + Math.sin(u * 7 - t * 0.6) * 7; pts.push([u * W, H * 0.92 - Math.pow(u, 2.2) * H * 0.62 + wob * (0.3 + u)]); }
+    const f = g.createLinearGradient(0, H * 0.25, 0, H); f.addColorStop(0, 'rgba(153,69,255,.28)'); f.addColorStop(1, 'rgba(153,69,255,0)');
+    g.beginPath(); g.moveTo(0, H); pts.forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(W, H); g.closePath(); g.fillStyle = f; g.fill();
+    const l = g.createLinearGradient(0, 0, W, 0); l.addColorStop(0, '#9945ff'); l.addColorStop(1, '#14f195');
+    g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.strokeStyle = l; g.lineWidth = 2.5; g.shadowColor = 'rgba(153,69,255,.9)'; g.shadowBlur = 18; g.stroke(); g.shadowBlur = 0;
+    const [qx, qy] = pts[Math.floor(((t * 0.08) % 1) * N)]; g.fillStyle = '#14f195'; g.beginPath(); g.arc(qx, qy, 4, 0, 7); g.fill();
+    if (!still) requestAnimationFrame(draw); }
+  draw(0);
+})();
+</script>
+</body>
+</html>

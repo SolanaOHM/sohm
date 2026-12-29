@@ -1,0 +1,9 @@
+{
+  "name": "sohm",
+  "version": "2.0.0",
+  "description": "sOHM: the OHM (3,3) fork on Solana where your stake never leaves your wallet.",
+  "main": "server/index.js",
+  "scripts": { "start": "node server/index.js", "test": "node test/run.cjs" },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
